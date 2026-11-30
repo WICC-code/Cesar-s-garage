@@ -10,7 +10,7 @@ The cars, rivals and spec sheets are fictional. The rules, procedures and spec v
 
 The whole game is one file, `index.html`. Open it in a browser, or serve the folder with any static host (GitHub Pages works: Settings → Pages → deploy from the `main` branch, root folder).
 
-It loads two things from the internet: three.js r128 from cdnjs and fonts from Google Fonts. Without a connection the 3D view won't start. The GLTF loader and the 3D models are inside the file.
+It loads two things from the internet: three.js r128 from cdnjs and fonts from Google Fonts. Without a connection the 3D view won't start. The GLTF loader and the 3D models are inside the file (about 2.7 MB in all).
 
 ## How a run works
 
@@ -49,6 +49,7 @@ There is a link at the bottom of the title screen, or add `#test` to the URL. It
 | `index.html` | The game: markup, styles, data and code in one file |
 | `docs/Cesars-Garage-Question-Bank.docx` | Every work order, spec sheet and task with its answer, for teacher review |
 | `tools/build-question-bank.js` | Rebuilds the question bank from the data in `index.html` |
+| `tools/kenney/` | Repacks Kenney models into the `kenney-data` block |
 
 ### Inside `index.html`
 
@@ -87,9 +88,23 @@ npm run question-bank
 - **Cesar:** a tall, lanky shop owner with silver hair and no facial hair. He calls everyone "Bonhomme" and tells them to tuck in their shirt.
 - **Uniform:** the mechanic's look is customizable, but they always wear a grey long-sleeved button-up shirt, grey pants, steel-toe boots and safety glasses.
 
-## Graphics (in progress)
+## Graphics
 
-Circuit Île Notre-Dame is drawn with low-poly models from Kenney's [Starter Kit Racing](https://github.com/KenneyNL/Starter-Kit-Racing) and [Starter Kit City Builder](https://github.com/KenneyNL/Starter-Kit-City-Builder) (models CC0, credit to Kenney, www.kenney.nl), lit by a separate renderer with shadows and filmic tone mapping. The models are embedded as base64 GLB in the `kenney-data` script block. The other circuits still use the older box-built look until they are converted.
+Races are drawn by a separate renderer with soft shadows, filmic tone mapping and a chase camera that pulls back with speed. The models are Kenney's low-poly kits, all CC0 (credit to Kenney, www.kenney.nl):
+
+| Kit | Used for |
+| --- | --- |
+| [Car Kit](https://kenney.nl/assets/car-kit) | The five chassis, the rivals, cones. Paint is applied by recolouring the body's swatch in the kit texture |
+| [City Kit Commercial](https://kenney.nl/assets/city-kit-commercial) | Street walls in Vieux-Montréal and around the Stade, the downtown skyline |
+| [City Kit Suburban](https://kenney.nl/assets/city-kit-suburban) | Vieux-Québec's green-roofed houses, street trees |
+| [City Kit Roads](https://kenney.nl/assets/city-kit-roads) | Street lights |
+| [Starter Kit Racing](https://github.com/KenneyNL/Starter-Kit-Racing), [Starter Kit City Builder](https://github.com/KenneyNL/Starter-Kit-City-Builder) | Finish arch, forests and paddock tents on Île Notre-Dame |
+
+Track surfaces, curbs, barriers and the landmarks (Biosphère, basilica, the cross, the Olympic Stadium, the ski hill, the Château and Porte Saint-Louis) are built in code. Buildings on the side of the road nearest the camera are kept low so they never hide the cars.
+
+The models live in `index.html` as base64 GLB in the `kenney-data` script block. To add or change models, edit the list in `tools/kenney/build.py` and run it against the unzipped kits (it needs Python with numpy and Pillow); the header of that file explains the steps.
+
+The garage scene itself still uses the original renderer. The car builder and the pit stop show the Car Kit car.
 
 ## Not built yet
 
