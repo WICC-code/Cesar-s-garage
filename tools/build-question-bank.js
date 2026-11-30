@@ -104,13 +104,15 @@ kids.push(...bullets([
  "Minigame readings (micrometer, dial indicator, gauges and so on) change on every attempt. For those tasks, this document gives the range of values and how the answer is judged, rather than one fixed answer.",
  "Tick a box under each task and add notes. Corrections can be written right in this document; send it back and the game will be updated to match.",
  "To propose new questions, use the template at the end of this document."]));
-kids.push(H2("Shift modes"));
+kids.push(H2("How the questions are used in the game"));
 kids.push(...bullets([
- `Free play: 5 cars. The first is always ${D.ORDERS[0].wid}; three are random from ${D.ORDERS.slice(1).concat(D.NEW_ORDERS,D.EXTRA_ORDERS).map(o=>o.wid).join(", ")}; one gag car (${D.GAG.wid} or ${D.ANDREW.wid}) is inserted at random. Only the first lift procedure of the shift is played in full; Cesar lifts the car on later ones.`,
- "Module focus: up to 6 cars containing tasks from one module only. The lift procedure is played in full only in the Health & safety module; elsewhere Cesar lifts the car automatically.",
- "Shirt reminder: about every two to three minutes. Tucking in within 7 seconds earns 25 points; ignoring it costs 25.",
- "Safety record: each safety incident costs one of three hard hats. Three incidents end the shift (not in test mode).",
- "Bonus: after a completed shift, students can play a 35-second street race home through Montreal. It has no learning content."]));
+ "A run is five races on circuits themed after Montréal and Québec. After each of the first four races, the student pulls into Cesar's garage for a pit stop of up to three tasks.",
+ "Each task answered right on the first try earns one car part, picked from three cards. A wrong answer earns nothing, and the explanation is shown either way.",
+ `Practice pool "Everything": pit-stop jobs come from ${D.ORDERS.concat(D.NEW_ORDERS,D.EXTRA_ORDERS).map(o=>o.wid).join(", ")}, and one gag car (${D.GAG.wid} or ${D.ANDREW.wid}) replaces one pit stop. Only the first lift procedure of a run is played in full; after that Cesar lifts the car.`,
+ "Module focus: pit-stop jobs come only from tasks in that module. The lift procedure is played in full only in Health & safety; elsewhere Cesar lifts the car automatically.",
+ "Long work orders are split into chunks of three tasks, so a student may see the start of a work order in one run and the rest in another.",
+ "Shirt reminder: at most once per pit stop. Safety record: each incident costs one of three hard hats, and three incidents end the run (never in test mode).",
+ "Racing performance does not depend on the questions except through the parts earned, so the garage results in the end-of-run summary are the formative data."]));
 kids.push(H2("Work orders at a glance"));
 {const w=[1000,3000,4180,1900];const head=new TableRow({tableHeader:true,children:["ID","Vehicle","Scenario","Tasks"].map((h,i)=>cell(h,w[i],{bold:true,fill:HEADBG,size:18}))});
  const rows=D.ALL_ORDERS.map(o=>{const c=D.CARS[o.car];return new TableRow({children:[cell(o.wid,w[0],{size:18}),cell(`${c.make} ${c.model} (${c.year})${o.gag?" · gag car":""}`,w[1],{size:18}),cell(o.complaint,w[2],{size:18}),cell(`${o.tasks.length} · ${[...new Set(o.tasks.map(t=>modName(t.theme)))].join(", ")}`,w[3],{size:18})]});});
