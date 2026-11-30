@@ -10,7 +10,7 @@ The cars, rivals and spec sheets are fictional. The rules, procedures and spec v
 
 The whole game is one file, `index.html`. Open it in a browser, or serve the folder with any static host (GitHub Pages works: Settings → Pages → deploy from the `main` branch, root folder).
 
-It loads two things from the internet: three.js r128 from cdnjs and fonts from Google Fonts. Without a connection the 3D view won't start.
+It loads two things from the internet: three.js r128 from cdnjs and fonts from Google Fonts. Without a connection the 3D view won't start. The GLTF loader and the 3D models are inside the file.
 
 ## How a run works
 
@@ -86,6 +86,10 @@ npm run question-bank
 - **Places:** real Quebec landmarks are fine as scenery. Don't use mascots or trademarked characters.
 - **Cesar:** a tall, lanky shop owner with silver hair and no facial hair. He calls everyone "Bonhomme" and tells them to tuck in their shirt.
 - **Uniform:** the mechanic's look is customizable, but they always wear a grey long-sleeved button-up shirt, grey pants, steel-toe boots and safety glasses.
+
+## Graphics (in progress)
+
+Circuit Île Notre-Dame is drawn with low-poly models from Kenney's [Starter Kit Racing](https://github.com/KenneyNL/Starter-Kit-Racing) and [Starter Kit City Builder](https://github.com/KenneyNL/Starter-Kit-City-Builder) (models CC0, credit to Kenney, www.kenney.nl), lit by a separate renderer with shadows and filmic tone mapping. The models are embedded as base64 GLB in the `kenney-data` script block. The other circuits still use the older box-built look until they are converted.
 
 ## Not built yet
 

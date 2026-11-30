@@ -1,6 +1,6 @@
 # Notes for working on Cesar's Garage
 
-- The game is the single file `index.html`. Keep it self-contained: no build step, no extra files at runtime. The only external loads are three.js r128 from cdnjs and Google Fonts.
+- The game is the single file `index.html`. Keep it self-contained: no build step, no extra files at runtime. The only external loads are three.js r128 from cdnjs and Google Fonts. GLTFLoader is inlined, and the Kenney CC0 models live as base64 GLB in `<script id="kenney-data">`; keep new models there rather than as separate files.
 - It is a roguelite racer: five races, with garage pit stops between them where first-try-correct tasks earn car parts. The garage tasks are the educational core, so racing changes must never make the garage optional.
 - All content lives in the DATA section of the script (`const THEMES=` through the AUDIO marker): tasks, customer cars, chassis, parts, circuits. `tools/build-question-bank.js` evaluates that range in a sandbox, so it must stay plain data with no references to code or `THREE` defined later.
 - Task IDs are positional (`ALL_ORDERS = ORDERS + NEW_ORDERS + [GAG, ANDREW] + EXTRA_ORDERS`). Only append new work orders to the end of `EXTRA_ORDERS`; never insert or reorder, or teachers' reviewed IDs break.
