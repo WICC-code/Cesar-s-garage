@@ -1,0 +1,12 @@
+{
+  "name": "cesars-garage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isometric shop game for Quebec automotive mechanics students (DEP 5298 / DVS 5798).",
+  "scripts": {
+    "question-bank": "node tools/build-question-bank.js"
+  },
+  "devDependencies": {
+    "docx": "9.8.1"
+  }
+}
